@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" role="img" aria-label="Habit Calendar icon">
+  <rect x="18" y="18" width="72" height="72" fill="#FFFFFF"/>
+  <path fill="#334155" d="M39,25H39A2,2 0 0 1 41,27V33A2,2 0 0 1 39,35H39A2,2 0 0 1 37,33V27A2,2 0 0 1 39,25ZM69,25H69A2,2 0 0 1 71,27V33A2,2 0 0 1 69,35H69A2,2 0 0 1 67,33V27A2,2 0 0 1 69,25Z"/>
+  <path fill="#F1F5F9" d="M35,31H73A7,7 0 0 1 80,38V74A7,7 0 0 1 73,81H35A7,7 0 0 1 28,74V38A7,7 0 0 1 35,31Z"/>
+  <path fill="#16A34A" d="M35,31H73A7,7 0 0 1 80,38V42H28V38A7,7 0 0 1 35,31Z"/>
+  <g>
+    <rect x="32" y="47" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="44" y="47" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="56" y="47" width="8" height="8" rx="2" fill="#DC2626"/>
+    <rect x="68" y="47" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="32" y="57" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="44" y="57" width="8" height="8" rx="2" fill="#E2E8F0"/>
+    <rect x="56" y="57" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="68" y="57" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="32" y="67" width="8" height="8" rx="2" fill="#DC2626"/>
+    <rect x="44" y="67" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="56" y="67" width="8" height="8" rx="2" fill="#16A34A"/>
+    <rect x="68" y="67" width="8" height="8" rx="2" fill="#E2E8F0"/>
+  </g>
+</svg>

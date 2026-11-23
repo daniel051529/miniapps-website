@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>miniapps</title>
+  <meta name="description" content="miniapps makes small, focused Android apps.">
+  <link rel="icon" href="assets/habit-calendar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="stack">
+      <div class="row above" aria-hidden="true"></div>
+      <div class="row above back" aria-hidden="true"></div>
+      <div class="row above" aria-hidden="true"></div>
+      <h1><span class="logo">miniapps</span></h1>
+      <div class="row below back" aria-hidden="true"></div>
+      <div class="row below" aria-hidden="true"></div>
+      <div class="row below back" aria-hidden="true"></div>
+    </div>
+    <p>Small, focused Android apps.</p>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <section>
+        <h2>Apps</h2>
+        <div class="app">
+          <img src="assets/habit-calendar.svg" alt="" width="84" height="84">
+          <div>
+            <h3>Habit Calendar</h3>
+            <p>Mark each day done or not done and see your habits on a monthly calendar.</p>
+            <div class="links">
+              <!-- Once the app is live, replace the span below with:
+                   <a href="https://play.google.com/store/apps/details?id=com.miniapps.habitcalendar">Get it on Google Play</a> -->
+              <span class="soon">Coming soon to Google Play</span>
+              <a href="habit-calendar/privacy/">Privacy policy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Questions, bug reports and ideas are welcome at
+          <a href="mailto:miniapps1025@gmail.com">miniapps1025@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 miniapps</footer>
+  </div>
+  <script>
+    // The other miniapps logo colors, from tools/logo-export/logo-colors.txt.
+    // Each sliding row runs through all of them, starting at a different one.
+    (function () {
+      var looks = [
+        "to right,#961264,#250F38,#961264",
+        "to bottom,#EF1F89,#F70D83,#F80E84,#A30D69,#520549,#250F38",
+        "to right,#0E7490,#0F2854",
+        "to right,#0D9488,#103460",
+        "to right,#166534,#064E3B,#148C6E",
+        "to right,#18181B,#18181B",
+        "to right,#172554,#172554",
+        "to right,#172554,#2563EB",
+        "to right,#7F1D1D,#BE3055",
+        "to right,#EA580C,#DB2777",
+        "to right,#9A4628,#C97846",
+        "to right,#442C1E,#92603A",
+        "to right,#4D5B1C,#B48A14",
+        "to right,#334155,#64748B",
+        "to right,#047857,#65A30D",
+        "to right,#BE185D,#D97706",
+        "to right,#1F2937,#0D9488",
+        "to right,#124E8C,#0C1E40,#0096C7",
+        "to right,#226E48,#0E3022,#2EA06E",
+        "to right,#C43A5C,#781E3C,#F08228",
+        "to right,#0E646E,#0A343C,#28BEA0",
+        "to right,#AA6060,#603234,#C88C64",
+        "to right,#46464E,#121216,#646470"
+      ];
+      var rows = document.querySelectorAll(".stack .row");
+      for (var r = 0; r < rows.length; r++) {
+        var track = document.createElement("div");
+        track.className = "track";
+        // Two identical halves, so sliding by half the width loops with no jump.
+        for (var i = 0; i < looks.length * 2; i++) {
+          var word = document.createElement("span");
+          word.className = "word";
+          word.textContent = "miniapps";
+          word.style.setProperty("--g", "linear-gradient(" + looks[(i + r * 4) % looks.length] + ")");
+          track.appendChild(word);
+        }
+        track.style.animationDuration = (140 + r * 12) + "s";
+        track.style.animationDelay = (-r * 23) + "s";
+        rows[r].appendChild(track);
+      }
+    })();
+  </script>
+</body>
+</html>

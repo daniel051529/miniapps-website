@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "Prata";
+  src: url("Prata-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #1c1642;
+  --ink-soft: #57527a;
+  --pink: #4a35c9;
+  --plum: #4b2a7e;
+  --page: #fbfaff;
+  --card: #ffffff;
+  --line: #e4e0f2;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a { color: var(--plum); text-underline-offset: 3px; }
+a:hover { color: var(--pink); }
+a:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+
+/* The wordmark: Prata, lower case, the original purple look. */
+.logo {
+  display: inline-block;
+  font-family: "Prata", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--plum);
+  background: linear-gradient(to right, #4b2a7e, #1c1642, #4a35c9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Home */
+.hero {
+  text-align: center;
+  padding: 56px 0 64px;
+  overflow: hidden;
+}
+.hero p {
+  margin: 28px 0 0;
+  padding: 0 24px;
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+/* The poster stack: the purple wordmark in the middle, with small rows of
+   the other logo colors sliding past above and below it. */
+.stack {
+  font-family: "Prata", Georgia, serif;
+  font-size: clamp(56px, 16vw, 104px);
+  line-height: 1;
+}
+.stack h1 { margin: 0; font-size: inherit; font-weight: 400; padding: 0.04em 0 0.1em; }
+.stack .logo { line-height: 1.1; }
+
+.row {
+  position: relative;
+  font-size: 0.24em;
+  line-height: 1.45;
+  height: 1.45em;
+  overflow: hidden;
+}
+.row .track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: slide 150s linear infinite;
+}
+.row.back .track { animation-direction: reverse; }
+.row:nth-child(1), .row:nth-last-child(1) { opacity: 0.45; }
+.row:nth-child(2), .row:nth-last-child(2) { opacity: 0.7; }
+.row .word {
+  margin-right: 0.7em;
+  letter-spacing: -0.01em;
+  background: var(--g);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .row .track { animation: none; }
+}
+
+h2 {
+  font-family: "Prata", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+
+section { padding: 0 0 56px; }
+
+.app {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+.app img {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.app h3 { margin: 0; font-size: 19px; }
+.app p { margin: 2px 0 8px; color: var(--ink-soft); }
+.app .links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.app .soon { color: var(--ink-soft); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 48px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* Policy pages */
+.top { padding: 28px 0 0; }
+.top .logo { font-size: 34px; }
+
+article { padding: 40px 0 56px; }
+article h1 {
+  font-family: "Prata", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 7vw, 42px);
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+article .meta { color: var(--ink-soft); margin: 0 0 28px; font-size: 15px; }
+article h2 { font-size: 22px; margin: 36px 0 8px; }
+article p, article ul { margin: 0 0 14px; }
+article ul { padding-left: 22px; }
+article li { margin-bottom: 6px; }
+
+.summary {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.summary p:last-child { margin-bottom: 0; }
+
+@media (max-width: 440px) {
+  .app { flex-direction: column; align-items: flex-start; }
+  .hero { padding: 40px 0 48px; }
+}
